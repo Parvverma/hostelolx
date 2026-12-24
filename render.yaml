@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: hostelolx-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    preDeployCommand: npm run migrate
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: PG_SSL
+        value: "true"
+      - key: PG_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: PG_POOL_MAX
+        value: "10"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: SESSION_COOKIE_NAME
+        value: hostelolx_session
+      - key: SESSION_TTL_DAYS
+        value: "7"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: ALLOWED_EMAIL_DOMAINS
+        value: ac.in,edu.in,edu
+      - key: CLIENT_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: hostelolx/listings
